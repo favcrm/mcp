@@ -2,26 +2,50 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.favcrm/favcrm",
   "title": "FavCRM",
-  "description": "Agentic CRM for service businesses — bookings, customers, WhatsApp, loyalty, invoicing.",
-  "version": "1.0.0",
+  "description": "CRM and booking platform: appointments, prepaid packs, WhatsApp, loyalty, and OAuth 2.1 MCP.",
+  "version": "1.1.0",
   "websiteUrl": "https://favcrm.io",
   "repository": {
     "url": "https://github.com/favcrm/mcp",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://favcrm.io/images/logo/favcrm-icon-512-dark.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://favcrm.io/images/logo/favcrm-icon-256-dark.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.favcrm.io/mcp/oauth"
+    },
     {
       "type": "streamable-http",
       "url": "https://api.favcrm.io/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional. A FavCRM MCP key as a Bearer token, or connect via OAuth (the server exposes /.well-known/oauth-authorization-server for automatic auth).",
+          "description": "Scoped FavCRM MCP key as a Bearer token. Use /mcp/oauth for workspace OAuth 2.1 + PKCE.",
           "placeholder": "Bearer fav_mcp_...",
           "isRequired": false,
           "isSecret": true
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "documentationUrl": "https://favcrm.io/en/guides/connect-your-ai-agent/",
+      "serverCardUrl": "https://api.favcrm.io/.well-known/mcp/server-card.json",
+      "wellKnownManifestUrl": "https://favcrm.io/.well-known/mcp.json",
+      "agentSkillsIndexUrl": "https://favcrm.io/.well-known/agent-skills/index.json",
+      "oauthFlow": "OAuth 2.1 + PKCE (workspace-scoped granular browser consent)"
+    }
+  }
 }
